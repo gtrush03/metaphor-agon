@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Metaphor & Agon — On metapherein, mimesis, and sport as agōn — a walking essay.</title>
+  <meta name="description" content="On metapherein, mimesis, and sport as agōn — a walking essay.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Metaphor & Agon">
+  <meta property="og:description" content="On metapherein, mimesis, and sport as agōn — a walking essay.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #f3efe6;
+      --bg1: #faf8f4;
+      --bg2: #ffffff;
+      --ink0: #1a1a1a;
+      --ink1: #3b3a39;
+      --ink-mute: #7c7a76;
+      --line: #d2cfc7;
+      --line-strong: #b2afa9;
+      --accent: #7a3b2e;
+      --accent-soft: #c3a79c;
+      --display: "Cormorant Garamond", "GT Sectra", Georgia, serif;
+      --body: "Source Serif Pro", Georgia, "Times New Roman", serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; }
+.composed h2 { font-style: italic; font-weight: 400; }
+.composed-narrative-quote p::first-letter, .chapter p:first-of-type::first-letter { font-family: var(--display); font-size: 3.4em; float: left; line-height: .85; padding: 8px 12px 0 0; color: var(--accent); font-style: italic; font-weight: 600; }
+.pullquote { padding: clamp(96px, 14vw, 180px) 0; }
+.pullquote blockquote em { font-style: italic; color: var(--accent); }
+@media (min-width: 720px) {
+  .composed-three-pillars dl, .composed-list-grid dl { grid-template-columns: 1fr 1fr 1fr !important; }
+  .composed-three-pillars .narrow > div[style*="grid-template-columns: 1fr"] { display: grid !important; }
+}
+nav .chapter-tracker { display: none; }
+@media (min-width: 720px) { nav .chapter-tracker { display: inline; } }
+.btn-primary { background: var(--accent); color: var(--bg0); border: none; }
+.btn-primary:hover { background: var(--ink0); }
+img { max-width: 100%; height: auto; }
+section { scroll-margin-top: 80px; }
+.hero h1 em { color: var(--accent); font-style: italic; }
+body { font-feature-settings: "kern", "liga"; }
+.narrow p em { color: var(--ink0); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Metaphor & Agon</a>
+  <span class="chapter-tracker">ESSAY · ON METAPHOR</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="A Nordic hillside meadow at golden hour"></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>ESSAY · ON METAPHOR</span>
+    <h1>one thing <em>stands for</em> another</h1>
+    <p class="lede">a walking essay on metapherein, mimesis, and why sport — competitive play, agōn — turns strangers into a single attentive body.</p>
+  </div>
+</section>
+
+<!-- I. ETYMOLOGY — manifesto -->
+<section class="chapter reveal" id="metapherein">
+  <div class="narrow">
+    <span class="num">I — ETYMOLOGY</span>
+    <h2><em>metapherein</em> — to carry across</h2>
+    <p>From the Greek <em>metapherein</em>: to bear, to move, to transfer. A metaphor is a carrying — one thing lifted up and set down in the place of another. The word itself enacts what it describes: it walks an idea from one field into another field, leaves it standing there in unfamiliar grass, and asks us to recognise it as the same.</p>
+    <p>To say <em>life is a journey</em> is to do something physical. You take a thing called life — abstract, unsteady, hard to hold — and you set it down on top of a thing called a journey, which has feet, distance, weather, an arrival. The work of the figure is not decoration; it is transport.</p>
+  </div>
+</section>
+
+<!-- II. MIMESIS — narrative-quote / hairline -->
+<section class="pullquote reveal" id="mimesis">
+  <div class="narrow">
+    <span class="num" style="display:block;margin-bottom:24px;color:var(--accent);">II — MIMESIS</span>
+    <blockquote>and beside metaphor stands its older sibling, <em>mimesis</em> — the act of standing in.</blockquote>
+    <cite>after Aristotle, <em>Poetics</em></cite>
+  </div>
+</section>
+
+<section class="chapter reveal">
+  <div class="narrow">
+    <p>Aristotle takes for granted that representation is what humans do — that we learn first by imitating, that pleasure comes from recognising the world re-presented, set back in front of us with a frame around it. Metaphor and mimesis are siblings: one carries an idea, the other carries a likeness. Both insist that meaning travels.</p>
+    <p>The poet and the athlete are doing the same trick from opposite ends. The poet asks: <em>what if this stood for that?</em> The athlete asks: <em>what if this body, in this minute, stood for the city?</em> In both cases the answer is yes — provisional, beautiful, and for as long as the figure holds.</p>
+  </div>
+</section>
+
+<!-- III. ALLEMANSRÄTTEN — photo-essay -->
+<section class="composed composed-photo-essay reveal" id="allemansratten" style="padding: clamp(96px, 14vw, 180px) 0; border-top: 1px solid var(--line);">
+  <div class="narrow">
+    <span class="num" style="color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;">III — AN ASIDE, ON A HILL</span>
+    <h2 style="font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; margin: 24px 0; font-style: italic;">allemansrätten</h2>
+    <p style="margin-top: 24px; color: var(--ink1);">In Sweden the land is, in a quiet legal sense, common. You can walk into any field, climb any hill, look down at what was hidden a moment before. The right to roam — <em>allemansrätten</em>, every-person's-right — is itself a kind of metaphor: that knowledge and landscape belong to whoever shows up on foot.</p>
+    <p style="margin-top: 24px; color: var(--ink1);">Arlo agrees. We go up the hill. The hill turns out to be a stand-in for the next hill, which is a stand-in for the one after that. This is, of course, how walking works. This is also, it turns out, how thinking works.</p>
+  </div>
+  <div class="wrap" style="margin-top: 56px;">
+    <figure style="margin: 0;">
+      <img src="assets/section-1.jpg" alt="An open meadow seen from a hillside" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px;">
+      <figcaption style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); margin-top: 16px; text-align: center;">a hill, anonymous · with arlo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- IV. CONVERGENCE — three-pillars -->
+<section class="composed composed-three-pillars reveal" id="convergence" style="padding: clamp(96px, 14vw, 180px) 0; background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="narrow">
+    <span class="num" style="color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;">IV — WHY SPORT MATTERS</span>
+    <h2 style="font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; margin: 24px 0;">a metaphor for <em style="font-style: italic; color: var(--accent);">convergence</em></h2>
+    <p style="margin-top: 24px; color: var(--ink1);">A stadium is the simplest, most honest piece of geometry humans have ever built: a ring around an event. Strangers face inward at the same brief, formal thing. Sport works as metaphor because it is, on its face, a containment vessel for attention.</p>
+  </div>
+  <div class="wrap" style="margin-top: 56px;">
+    <div style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+      <figure style="margin: 0;">
+        <img src="assets/section-3.jpg" alt="An empty stadium seen from above" loading="lazy" style="width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 6px;">
+      </figure>
+    </div>
+  </div>
+  <div class="narrow" style="margin-top: 64px;">
+    <div style="display: grid; grid-template-columns: 1fr; gap: 32px;">
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 20px;">
+        <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);">§ one</div>
+        <h3 style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); margin-top: 10px; letter-spacing: -0.015em;">togetherness</h3>
+        <p style="margin-top: 14px; color: var(--ink1);">Bodies in a stadium become one body, briefly. The crowd is the figure; the game is the ground. Eighty thousand voices learn the same vowel at the same instant — not because they were taught, but because the figure requires it.</p>
+      </div>
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 20px;">
+        <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);">§ two</div>
+        <h3 style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); margin-top: 10px; letter-spacing: -0.015em;">convergence</h3>
+        <p style="margin-top: 14px; color: var(--ink1);">Rival cities, languages, histories all point at the same ball, the same line, the same clock. Attention is pooled. For a few minutes the world is small and shared and entirely answerable to a whistle.</p>
+      </div>
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 20px;">
+        <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);">§ three</div>
+        <h3 style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); margin-top: 10px; letter-spacing: -0.015em;">coming together</h3>
+        <p style="margin-top: 14px; color: var(--ink1);">Not unity in opinion — unity in orientation. Everyone faces the same direction for ninety minutes. The disagreement that follows is a kind of intimacy you can't get any other way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- V. AGON — pull-quote with vase -->
+<section class="composed composed-pull-quote reveal" id="agon" style="padding: clamp(96px, 14vw, 180px) 0;">
+  <div class="narrow">
+    <span class="num" style="color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; display: block;">V — AGON</span>
+    <div style="text-align: center; margin: 32px auto 48px;">
+      <img src="assets/section-2.jpg" alt="An ancient Greek vase fragment depicting two runners" loading="lazy" style="max-width: 280px; width: 60%; height: auto; border-radius: 4px;">
+    </div>
+    <blockquote style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; margin: 0 auto; text-align: center;">competitive play — <em style="color: var(--accent); font-style: normal;">agōn</em> — is one of the four ways a game can be true.</blockquote>
+    <cite style="display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute);">after Roger Caillois · <em>Les jeux et les hommes</em>, 1958</cite>
+  </div>
+</section>
+
+<!-- VI. TAXONOMY — list-grid -->
+<section class="composed composed-list-grid reveal" id="taxonomy" style="padding: clamp(96px, 14vw, 180px) 0; background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="narrow">
+    <span class="num" style="color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;">VI — THE FOUR PLAYS</span>
+    <h2 style="font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; margin: 24px 0;">a working <em style="font-style: italic; color: var(--accent);">taxonomy</em></h2>
+    <p style="margin-top: 24px; color: var(--ink1);">Caillois sorted play into four kinds. Each is a different answer to the question, <em>what kind of standing-in is happening here?</em></p>
+    <dl style="margin-top: 64px; display: grid; grid-template-columns: 1fr; gap: 36px;">
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 24px; display: grid; grid-template-columns: 180px 1fr; gap: 24px;">
+        <dt style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: 28px; color: var(--accent); letter-spacing: -0.01em;">agōn</dt>
+        <dd style="color: var(--ink1); margin: 0;">competition — the foot race, the chessboard, the duel of skill. Two parties agree the outcome will be settled by what they can do.</dd>
+      </div>
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 24px; display: grid; grid-template-columns: 180px 1fr; gap: 24px;">
+        <dt style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: 28px; color: var(--accent); letter-spacing: -0.01em;">alea</dt>
+        <dd style="color: var(--ink1); margin: 0;">chance — the dice, the lottery, the surrender to fortune. Two parties agree the outcome will be settled by what neither of them controls.</dd>
+      </div>
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 24px; display: grid; grid-template-columns: 180px 1fr; gap: 24px;">
+        <dt style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: 28px; color: var(--accent); letter-spacing: -0.01em;">mimicry</dt>
+        <dd style="color: var(--ink1); margin: 0;">make-believe — the mask, the stage, the child as pirate. One person becomes another for the duration of the game.</dd>
+      </div>
+      <div style="border-top: 1px solid var(--line-strong); padding-top: 24px; display: grid; grid-template-columns: 180px 1fr; gap: 24px;">
+        <dt style="font-family: var(--display); font-style: italic; font-weight: 500; font-size: 28px; color: var(--accent); letter-spacing: -0.01em;">ilinx</dt>
+        <dd style="color: var(--ink1); margin: 0;">vertigo — the spin, the swing, the willed loss of balance. The player asks the world to scramble them, on purpose.</dd>
+      </div>
+    </dl>
+    <p style="margin-top: 56px; color: var(--ink-mute); font-style: italic; font-size: 15px;">Sport, the big public form, is almost always <em>agōn</em> with a little <em>alea</em> stitched in (the bounce, the weather, the draw). The crowd, meanwhile, is doing <em>mimicry</em> — wearing the team's colours, becoming the team for ninety minutes — and, if it goes well, a little <em>ilinx</em> at the final whistle.</p>
+  </div>
+</section>
+
+<!-- VII. CLOSING — cta-band -->
+<section class="cta-section reveal" id="walk">
+  <div class="narrow">
+    <span class="num" style="color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; display: block; margin-bottom: 24px;">VII — KEEP WALKING</span>
+    <h2>more essays from the <em>walk</em></h2>
+    <p>This piece is one of a series of walking essays. The earlier note on <em>allemansrätten</em> and the Swedish countryside lives elsewhere, on another hill, with the same dog.</p>
+    <div style="margin: 56px auto 0; max-width: 520px;">
+      <figure style="margin: 0;">
+        <img src="assets/detail.jpg" alt="An open journal" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; opacity: 0.92;">
+      </figure>
+    </div>
+    <a href="#metapherein" class="btn btn-primary">Begin the walk again</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">An essay by @marmo · 2026</div>
+    <div class="links"><a href="#metapherein">I · Etymology</a><a href="#mimesis">II · Mimesis</a><a href="#allemansratten">III · Allemansrätten</a><a href="#convergence">IV · Sport</a><a href="#agon">V · Agon</a><a href="#taxonomy">VI · The Four Plays</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
